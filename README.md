@@ -1,56 +1,29 @@
-# C Compiler Front End
+<img src="images/banner.svg" width="100%" alt="C Compiler Front End: splits code into tokens and checks its syntax, written from scratch in C">
 
-**The first two stages of a compiler, written from scratch in C.** It reads a program written in a small C-like language, splits it into tokens, and checks that the syntax is correct. If something is wrong, it tells you what and on which line.
+<p align="center">
+<a href="#see-it-work"><img src="images/btn-demo.svg" height="38" alt="See it work"></a>
+<a href="#how-it-works"><img src="images/btn-how.svg" height="38" alt="How it works"></a>
+<a href="#run-it-yourself"><img src="images/btn-run.svg" height="38" alt="Run it yourself"></a>
+<a href="CT.c"><img src="images/btn-code.svg" height="38" alt="Open the code"></a>
+</p>
 
-No parser generators, just about 1,400 lines of C.
+This program does the first two stages of a compiler. It reads code written in a small C-like language, splits it into tokens, and checks that the syntax is correct. If something is wrong, it tells you what and on which line.
 
 ## See it work
 
-A correct program, [`7.c`](7.c):
+<img src="images/demo.svg" width="100%" alt="Two real runs: a correct program prints its tokens, and a program with a missing semicolon prints the error">
 
-```c
-void main()
-{
-	double	r,pi;
-	pi=3.14;
-	put_s("r=");
-	r=get_d();
-	...
-```
-
-```text
-1 Identifier main
-3 Identifier r
-3 Identifier pi
-4 Identifier pi
-4 float value 3.140000
-5 Identifier put_s
-5 string r=
-...
-The syntax is correct!
-```
-
-A missing `;` or `)`:
-
-```text
-error in line 5: missing ; after expression in statement
-```
-
-```text
-error in line 3: missing ) after if
-```
+Both are real runs. The first file is [`7.c`](7.c). The second one has a missing `;`, and the program reports it at the next token, on line 5.
 
 ## How it works
 
-```text
-source code  →  lexical analyzer  →  tokens  →  syntax analyzer  →  "The syntax is correct!" or an error
-```
+<img src="images/how-it-works.svg" width="100%" alt="Code goes into the lexical analyzer, becomes tokens, then the syntax analyzer checks them rule by rule">
 
 ### 1. Lexical analyzer
 
 It goes through the text one character at a time, using a state machine that I first drew by hand:
 
-![Hand-drawn state machine of the lexical analyzer](CT_draw.jpeg)
+<p align="center"><img src="CT_draw.jpeg" width="80%" alt="Hand-drawn state machine of the lexical analyzer"></p>
 
 It recognises:
 
@@ -71,7 +44,7 @@ exprAdd1: ( ADD | SUB ) exprMul exprAdd1
 
 It checks structs, variables, arrays, functions, `if`/`else`, `while`, `for`, `break`, `return` and full expressions, including operator priority, casts, function calls, array indexes and struct fields.
 
-## Try it
+## Run it yourself
 
 You need Linux and GCC.
 
